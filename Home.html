@@ -46,7 +46,7 @@ layout: null
         <div style="display: flex; gap: 20px;">
 		<!-- Left column -->
 		<div style="flex: 2; display: flex; flex-direction: column; gap: 20px;">
-			<!-- Streams and webrings -->
+			<!-- Stream and webrings -->
 			<div>
 				<h2>Feral Friday Stream</h2>
 				<iframe 
@@ -58,7 +58,7 @@ layout: null
 				</iframe>
 			</div>
         
-			<!-- Centered Webrings & Badge Container -->
+			<!-- Webrings -->
 			<div style="display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center;">
 				<div id='furryring'>
 					<script type="text/javascript" src="https://furryring.neocities.org/onionring-variables.js"></script>
@@ -172,7 +172,7 @@ layout: null
 <script>
   // Wait for the window to load so it finds the element correctly
   window.onload = function() {
-    // 1. Get the current count from the browser's storage
+    // 1. Steal count from browser storage
     let visits = localStorage.getItem("siteVisits");
     
     // 2. If it's the first time visiting, start at 0
@@ -180,16 +180,15 @@ layout: null
       visits = 0;
     }
     
-    // 3. Increment the count (parseInt ensures it stays a number)
+    // 3. Raise the count
     visits = parseInt(visits) + 1;
     
-    // 4. Save the new number back to the browser
+    // 4. Give count back to browser storage
     localStorage.setItem("siteVisits", visits);
     
     // 5. Update the number on the screen
     const counterElement = document.getElementById("counter");
     if (counterElement) {
-      // padStart(6, "0") keeps that cool 000042 look
       counterElement.textContent = visits.toString().padStart(6, "0");
     }
   };
@@ -200,24 +199,9 @@ layout: null
 const clickSound = document.getElementById("clickSound");
 
 document.addEventListener("click", function() {
-  clickSound.currentTime = 0; // rewind so it plays every time
+  clickSound.currentTime = 0;
   clickSound.volume = 0.8;
   clickSound.play();
-});
-</script>
-
-<script>
-function setTheme(theme) {
-  document.body.className = theme;
-  localStorage.setItem("theme", theme);
-}
-
-// load saved theme
-window.addEventListener("DOMContentLoaded", () => {
-  const saved = localStorage.getItem("theme");
-  if (saved) {
-    document.body.className = saved;
-  }
 });
 </script>
 </body>
