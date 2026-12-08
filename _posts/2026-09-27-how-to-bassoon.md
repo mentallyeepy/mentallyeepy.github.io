@@ -63,7 +63,8 @@ Now the step you've all been waiting for, attach your bocal to the tenor joint a
 
 Note: your bocal(s) may be hidden at first, depending on your case. They should either be underneath your bass joint and bell, in an accessory compartment, or in a removable bocal compartment.
 
-**IMPORTANT**: if you haven't already, you should now soak your reed for around 2 to 3 minutes.
+**IMPORTANT**: if you haven't already, you should now soak your reed ~~for around 2 to 3 minutes.~~ until your crow can produce a multiphonic rattling sound, almost sounding like a dying crow.
+(If you don't know how to crow, check out [this](https://youtu.be/24c1MSDbYFY?si=mN8Z99Yozf7ODv0P) video by Daniel Bukin)
 
 And now you've finally assembled your bassoon! You're gonna play great music, trust me.
 
