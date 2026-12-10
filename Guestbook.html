@@ -23,12 +23,13 @@ layout: null
 <div class="content">
     <div class="content-box">
 		<h1>Guestbook</h1>
-  <p>200 char limit</p>
-        <input id="name" placeholder="Your name">
-		<input id="message" placeholder="Message">
-		<button onclick="sendMessage()">Send</button>
+		<form id="guestbook-form">
+ 		  <input type="text" id="guestbook-input" maxlength="200" placeholder="200 char limit" required />
+		  <button type="submit">Send</button>
+		</form>
 
-		<div id="messages"></div>
+		<div id="guestbook-messages"></div>
+
         
     	<!--Site counter-->
 		<p style="font-family: Tahoma; font-size: 12px;">
@@ -94,65 +95,44 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const guestbookRef = collection(db, "guestbook");
 
-// SEND MESSAGE
-window.sendMessage = async function() {
-  const name = document.getElementById("name").value.trim();
-  const message = document.getElementById("message").value.trim();
+const form = document.getElementById("guestbook-form");
+const input = document.getElementById("guestbook-input");
+const messagesContainer = document.getElementById("guestbook-messages");
 
-  if (!name || !message) return;
+// 2. Listen for real-time updates
+const q = query(guestbookRef, orderBy("createdAt", "desc"));
 
- const isAdmin = localStorage.getItem("admin") === "true";
-
-// only block if NOT admin
-if (name.toLowerCase() === "mentallyeepy" && !isAdmin) {
-  alert("That username is reserved.");
-  return;
-}
-
-  await addDoc(collection(db, "guestbook"), {
-    name,
-    message,
-    time: Date.now(),
-    admin: isAdmin
+onSnapshot(q, (snapshot) => {
+  messagesContainer.innerHTML = ""; // Clear old list
+  
+  snapshot.forEach((doc) => {
+    const data = doc.data();
+    const div = document.createElement("div");
+    div.className = "guestbook-entry";
+    div.textContent = data.message; // Safely renders text without XSS risk
+    messagesContainer.appendChild(div);
   });
+});
 
-  document.getElementById("message").value = "";
+// 3. Submit new messages without refreshing
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); // Prevents page reload
 
-  loadMessages();
-};
+  const text = input.value.trim();
+  if (!text || text.length > 200) return;
 
-// LOAD MESSAGES
-async function loadMessages() {
-  const q = query(collection(db, "guestbook"), orderBy("time", "asc"));
-  const querySnapshot = await getDocs(q);
-
-  const container = document.getElementById("messages");
-  container.innerHTML = "";
-
-  querySnapshot.forEach(docSnap => {
-    const data = docSnap.data();
-
-    const msg = document.createElement("div");
-    msg.className = "chat-message";
-
-    const time = new Date(data.time).toLocaleString();
-
-    msg.innerHTML = `
-      <span class="chat-time">[${time}]</span>
-      <span class="chat-name">${data.name}:</span>
-      <span class="chat-text">${data.message}</span>
-    `;
-
-    container.appendChild(msg);
-  });
-
-  // scroll to bottom (newest message)
-  container.scrollTop = container.scrollHeight;
-}
-
-// initial load
-loadMessages();
+  try {
+    await addDoc(guestbookRef, {
+      message: text,
+      createdAt: serverTimestamp()
+    });
+    input.value = ""; // Clear input box immediately
+  } catch (error) {
+    console.error("Error adding message:", error);
+  }
+});
 </script>
 </body>
 </html>
